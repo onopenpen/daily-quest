@@ -93,6 +93,9 @@ textarea{min-height:80px;resize:vertical}.grid{display:grid;grid-template-column
 
 <script>
 const KEY="dailyQuest_v1";
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>crypto.randomUUID?crypto.randomUUID():"id_"+Date.now()+"_"+Math.random().toString(36).slice(2);
 let state=JSON.parse(localStorage.getItem(KEY)||"null")||{
  activities:[["book","📚","本"],["art","🎨","絵"],["bass","🎸","ベース"],["walk","🚶","歩く"],["steam","🍚","せいろ"],["clean","🧹","片付け"]],
  logs:[], plans:[], gems:0, rescued:[]
@@ -100,9 +103,6 @@ let state=JSON.parse(localStorage.getItem(KEY)||"null")||{
 let startAt=null, elapsed=0, timerId=null, selectedStatsActivity=null;
 state.logs.forEach(x=>{if(!x.id)x.id=uid()});
 state.plans.forEach(x=>{if(!x.id)x.id=uid()});
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-const uid=()=>crypto.randomUUID?crypto.randomUUID():"id_"+Date.now()+"_"+Math.random().toString(36).slice(2);
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render();}
 function celebrate(streakCount, icon){
  const msg = streakCount===1 ? "まずは1日目！今日の一歩が始まったよ。" : streakCount===3 ? "3日続いた！いい流れができてきたね。" : streakCount===7 ? "1週間達成！習慣の芽がしっかり育ってる🌱" : streakCount===14 ? "2週間達成！これはもう立派な習慣だね。" : streakCount===30 ? "30日達成！ここまで積み重ねた自分を褒めよう！" : "すごい！今日も続いた。";
